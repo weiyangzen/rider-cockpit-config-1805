@@ -1,0 +1,127 @@
+{
+  "base_url": "http://127.0.0.1:28050",
+  "total_events_verified": 10200,
+  "slices_checked": 5,
+  "all_7_kpis_exact_match": true,
+  "zero_pii_leaks": true,
+  "pii_leaks": [],
+  "llm_visible_false_stripped": true,
+  "slices": [
+    {
+      "slice": "all_10200",
+      "events": 10200,
+      "api_kpis": {
+        "total_leads": 3672,
+        "completed_enrollments": 2856,
+        "booked_interviews": 1836,
+        "completed_interviews": 1122,
+        "hired_riders": 714,
+        "conversion_rate_pct": 19.44,
+        "ai_qa_pass_rate_pct": 96.53
+      },
+      "sql_kpis": {
+        "total_leads": 3672,
+        "completed_enrollments": 2856,
+        "booked_interviews": 1836,
+        "completed_interviews": 1122,
+        "hired_riders": 714,
+        "conversion_rate_pct": 19.44,
+        "ai_qa_pass_rate_pct": 96.53
+      },
+      "exact_100pct_match": true
+    },
+    {
+      "slice": "city_shanghai",
+      "events": 5100,
+      "api_kpis": {
+        "total_leads": 1836,
+        "completed_enrollments": 1428,
+        "booked_interviews": 1020,
+        "completed_interviews": 510,
+        "hired_riders": 306,
+        "conversion_rate_pct": 16.67,
+        "ai_qa_pass_rate_pct": 96.53
+      },
+      "sql_kpis": {
+        "total_leads": 1836,
+        "completed_enrollments": 1428,
+        "booked_interviews": 1020,
+        "completed_interviews": 510,
+        "hired_riders": 306,
+        "conversion_rate_pct": 16.67,
+        "ai_qa_pass_rate_pct": 96.53
+      },
+      "exact_100pct_match": true
+    },
+    {
+      "slice": "channel_boss",
+      "events": 2040,
+      "api_kpis": {
+        "total_leads": 816,
+        "completed_enrollments": 510,
+        "booked_interviews": 408,
+        "completed_interviews": 204,
+        "hired_riders": 102,
+        "conversion_rate_pct": 12.5,
+        "ai_qa_pass_rate_pct": 96.47
+      },
+      "sql_kpis": {
+        "total_leads": 816,
+        "completed_enrollments": 510,
+        "booked_interviews": 408,
+        "completed_interviews": 204,
+        "hired_riders": 102,
+        "conversion_rate_pct": 12.5,
+        "ai_qa_pass_rate_pct": 96.47
+      },
+      "exact_100pct_match": true
+    },
+    {
+      "slice": "station_pd01",
+      "events": 2550,
+      "api_kpis": {
+        "total_leads": 918,
+        "completed_enrollments": 714,
+        "booked_interviews": 510,
+        "completed_interviews": 306,
+        "hired_riders": 102,
+        "conversion_rate_pct": 11.11,
+        "ai_qa_pass_rate_pct": 96.47
+      },
+      "sql_kpis": {
+        "total_leads": 918,
+        "completed_enrollments": 714,
+        "booked_interviews": 510,
+        "completed_interviews": 306,
+        "hired_riders": 102,
+        "conversion_rate_pct": 11.11,
+        "ai_qa_pass_rate_pct": 96.47
+      },
+      "exact_100pct_match": true
+    },
+    {
+      "slice": "multi_dim_filter",
+      "events": 340,
+      "api_kpis": {
+        "total_leads": 136,
+        "completed_enrollments": 68,
+        "booked_interviews": 68,
+        "completed_interviews": 68,
+        "hired_riders": 0,
+        "conversion_rate_pct": 0.0,
+        "ai_qa_pass_rate_pct": 0.0
+      },
+      "sql_kpis": {
+        "total_leads": 136,
+        "completed_enrollments": 68,
+        "booked_interviews": 68,
+        "completed_interviews": 68,
+        "hired_riders": 0,
+        "conversion_rate_pct": 0.0,
+        "ai_qa_pass_rate_pct": 0.0
+      },
+      "exact_100pct_match": true
+    }
+  ],
+  "passed": true
+}

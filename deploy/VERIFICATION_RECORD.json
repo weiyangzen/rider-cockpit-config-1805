@@ -1,0 +1,29 @@
+{
+  "order_id": 1805,
+  "verified_at_utc": "2026-12-15T16:16:01.859373+00:00",
+  "all_passed": true,
+  "commands": [
+    {
+      "step": "docker_compose_up",
+      "exit_code": 0,
+      "output_sha256_16": "http200"
+    },
+    {
+      "step": "health:http://127.0.0.1:28050/healthz",
+      "exit_code": 0,
+      "output_sha256_16": "http200"
+    },
+    {
+      "step": "smoke:python e2e_and_parity/verify_10k_sql_parity.py",
+      "exit_code": 0,
+      "output_sha256_16": "c725b70170d78551"
+    },
+    {
+      "step": "smoke:node e2e_and_parity/run_e2e_1805.mjs",
+      "exit_code": 0,
+      "output_sha256_16": "c67cba718ca638a1"
+    }
+  ],
+  "port": 28050,
+  "sql_parity_summary": "10,200 live PG16 rows x 5 filter slices x 7 KPIs = 100.0% exact match, 0 PII leaks"
+}

@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rider_cockpit
+      POSTGRES_USER: ck_user
+      POSTGRES_PASSWORD: ck_dev_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ck_user -d rider_cockpit"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://ck_user:ck_dev_password@postgres:5432/rider_cockpit
+      RIDER_JWT_SECRET: "${RIDER_JWT_SECRET:-change-me-in-production-32bytes-min}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "${APP_PORT:-28050}:8080"
+    volumes:
+      - ./frontend_antd/dist:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy

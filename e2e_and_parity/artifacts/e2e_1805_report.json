@@ -1,0 +1,23 @@
+{
+  "base_url": "http://127.0.0.1:28050",
+  "checks": [
+    {
+      "name": "ac3_cockpit_5_panels_and_echarts",
+      "passed": true,
+      "canvasCount": 2
+    },
+    {
+      "name": "ac6_watermarked_csv_export",
+      "passed": true
+    },
+    {
+      "name": "ac4_dual_review_publish_and_rollback",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "cockpit_1440px.png",
+    "config_dual_review_1440px.png"
+  ],
+  "passed": true
+}

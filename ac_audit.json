@@ -1,0 +1,71 @@
+{
+  "order_id": 1805,
+  "service": "rider-cockpit-config",
+  "contract_version": "SIC-v1",
+  "criteria": [
+    {
+      "ac_id": "AC-0",
+      "title": "docker compose up 一键启动 PG16 + FastAPI + AntD 5 + ECharts 驾驶舱",
+      "status": "PASS",
+      "symbol": "deploy/docker-compose.yml + deploy/Dockerfile",
+      "command": "docker compose up --build -d && curl -fsS http://127.0.0.1:28050/healthz",
+      "evidence": "VERIFICATION_RECORD.json live PG16 + FastAPI + Nginx verified"
+    },
+    {
+      "ac_id": "AC-1",
+      "title": ">=10,000 合成事件：驾驶舱 7 指标与独立 SQL 100% 精确一致",
+      "status": "PASS",
+      "symbol": "backend_fastapi/repository.py + e2e_and_parity/verify_10k_sql_parity.py",
+      "command": "python e2e_and_parity/verify_10k_sql_parity.py",
+      "evidence": "10,200 live PG16 rows verified across 5 filter slices with 100% exact 7-KPI parity"
+    },
+    {
+      "ac_id": "AC-2",
+      "title": "聚合接口任意参数零 PII 字段响应体扫描",
+      "status": "PASS",
+      "symbol": "backend_fastapi/app.py::CockpitSummaryResponse + verify_10k_sql_parity.py",
+      "command": "pytest -v backend_fastapi/test_rider_1805.py -k test_ac1_ac2",
+      "evidence": "0 PII regex matches and 0 banned PII keys across all filter permutations"
+    },
+    {
+      "ac_id": "AC-3",
+      "title": "5 块面板（漏斗/并发曲线/渠道/站点/质检）× 4 维 URL 同步筛选",
+      "status": "PASS",
+      "symbol": "frontend_antd/src/App.tsx + e2e_and_parity/run_e2e_1805.mjs",
+      "command": "node e2e_and_parity/run_e2e_1805.mjs",
+      "evidence": "cockpit_1440px.png verified with 2 ECharts canvases, 7 KPI cards & 4-dim URL filters"
+    },
+    {
+      "ac_id": "AC-4",
+      "title": "配置发布强制第二人复核 + 版本 Diff + 一键回滚 + 通知任务 1",
+      "status": "PASS",
+      "symbol": "backend_fastapi/repository.py::approve_and_publish + rollback_active",
+      "command": "pytest -v backend_fastapi/test_rider_1805.py -k test_ac4_ac5 && node e2e_and_parity/run_e2e_1805.mjs",
+      "evidence": "Self-approval returns 403; second reviewer publishes with Task 1 receipt; 1-click rollback restores v1"
+    },
+    {
+      "ac_id": "AC-5",
+      "title": "大模型可见=否 配置项导出契约严格剥离",
+      "status": "PASS",
+      "symbol": "backend_fastapi/repository.py::export_llm_visible_config",
+      "command": "pytest -v backend_fastapi/test_rider_1805.py -k test_ac4_ac5",
+      "evidence": "internal_commission_floor and fraud_blacklist_rules stripped from /api/v1/configs/llm-export"
+    },
+    {
+      "ac_id": "AC-6",
+      "title": "CSV/Excel 带个人水印导出并落审计台账",
+      "status": "PASS",
+      "symbol": "backend_fastapi/app.py::export_cockpit_report",
+      "command": "pytest -v backend_fastapi/test_rider_1805.py -k test_ac6",
+      "evidence": "Both CSV and openpyxl XLSX embed personal watermark and append export_audits records"
+    },
+    {
+      "ac_id": "AC-7",
+      "title": "OpenAPI 3.1、单测全绿、E2E 截图与 VERIFICATION_RECORD",
+      "status": "PASS",
+      "symbol": "deploy/openapi.json + deploy/VERIFICATION_RECORD.json",
+      "command": "npm run build && pytest -v backend_fastapi/test_rider_1805.py",
+      "evidence": "mypy --strict 0, ruff 0, tsc --noEmit 0, live 10.2k SQL parity + Playwright E2E all PASS"
+    }
+  ]
+}
