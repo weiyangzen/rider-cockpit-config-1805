@@ -589,11 +589,23 @@ class CockpitRepository:
     def export_llm_visible_config(self) -> dict[str, Any]:
         active = self._configs[self._active_config_id]
         safe_items = [x for x in active.items if x.get("llm_visible") is True]
+        forbidden_fields = [
+            {
+                "key": x["key"],
+                "llm_visible": False,
+                "forbid_send_to_llm": True,
+                "send_to_llm": "FORBIDDEN",
+                "value_omitted": True,
+            }
+            for x in active.items
+            if x.get("llm_visible") is not True
+        ]
         return {
             "config_id": active.config_id,
             "version": active.version,
             "llm_visible_only": True,
             "items": safe_items,
+            "forbidden_for_llm": forbidden_fields,
         }
 
     def record_export_audit(self, *, actor_id: str, fmt: str, watermark: str, row_count: int) -> dict[str, Any]:

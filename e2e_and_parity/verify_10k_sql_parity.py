@@ -130,9 +130,19 @@ def main() -> int:
             }
         )
 
-    # Also verify llm_visible=false export contract on live container
+    # Also verify llm_visible=false export contract on live container (AC 5)
     llm_exp = _api_json(base_url, "/api/v1/configs/llm-export")
-    llm_ok = "internal_commission_floor" not in json.dumps(llm_exp) and "fraud_blacklist_rules" not in json.dumps(llm_exp)
+    item_keys = {x["key"] for x in llm_exp.get("items", [])}
+    forbidden_map = {x["key"]: x for x in llm_exp.get("forbidden_for_llm", [])}
+    raw_llm_blob = json.dumps(llm_exp)
+    llm_ok = (
+        "internal_commission_floor" not in item_keys
+        and "fraud_blacklist_rules" not in item_keys
+        and "CONFIDENTIAL_BAND_B" not in raw_llm_blob
+        and "RULE_SET_99_INTERNAL" not in raw_llm_blob
+        and forbidden_map.get("internal_commission_floor", {}).get("forbid_send_to_llm") is True
+        and forbidden_map.get("fraud_blacklist_rules", {}).get("forbid_send_to_llm") is True
+    )
 
     report = {
         "base_url": base_url,

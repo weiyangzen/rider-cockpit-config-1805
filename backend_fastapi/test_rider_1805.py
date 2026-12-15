@@ -80,12 +80,18 @@ def test_ac4_ac5_dual_review_separation_diff_rollback_and_llm_visible_contract()
     assert r_pub.status_code == 200
     assert r_pub.json()["task1_sync_receipt"]["notified"] is True
 
-    # AC 5: llm_visible=false keys MUST NEVER appear in /api/v1/configs/llm-export
+    # AC 5: llm_visible=false keys MUST NEVER appear in items/values and MUST be explicitly marked forbid_send_to_llm
     llm_exp = client.get("/api/v1/configs/llm-export").json()
     exported_keys = {x["key"] for x in llm_exp["items"]}
     assert "policy_version" in exported_keys
     assert "internal_commission_floor" not in exported_keys
     assert "SECRET_99" not in json.dumps(llm_exp)
+    forbidden_map = {x["key"]: x for x in llm_exp["forbidden_for_llm"]}
+    assert "internal_commission_floor" in forbidden_map
+    assert forbidden_map["internal_commission_floor"]["llm_visible"] is False
+    assert forbidden_map["internal_commission_floor"]["forbid_send_to_llm"] is True
+    assert forbidden_map["internal_commission_floor"]["send_to_llm"] == "FORBIDDEN"
+    assert "value" not in forbidden_map["internal_commission_floor"]
 
     # 1-click rollback restores v1 + notifies Task 1!
     rb = client.post("/api/v1/configs/rollback", headers=reviewer_hdr)

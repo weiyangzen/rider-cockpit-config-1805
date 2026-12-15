@@ -45,11 +45,11 @@
     },
     {
       "ac_id": "AC-5",
-      "title": "大模型可见=否 配置项导出契约严格剥离",
+      "title": "「大模型可见 = 否」字段在导出给任务 1 的配置 JSON 中显式标记禁止送模型并剥离值（契约测试）",
       "status": "PASS",
       "symbol": "backend_fastapi/repository.py::export_llm_visible_config",
       "command": "pytest -v backend_fastapi/test_rider_1805.py -k test_ac4_ac5",
-      "evidence": "internal_commission_floor and fraud_blacklist_rules stripped from /api/v1/configs/llm-export"
+      "evidence": "GET /api/v1/configs/llm-export excludes internal_commission_floor & fraud_blacklist_rules from items/values and explicitly marks both in forbidden_for_llm with llm_visible=false and forbid_send_to_llm=true (send_to_llm=FORBIDDEN)"
     },
     {
       "ac_id": "AC-6",
