@@ -12,3 +12,7 @@
 - **AC 5 `大模型可见 = 否` 导出给任务 1 契约**：`GET /api/v1/configs/llm-export` 将 `llm_visible=false` 字段值严格剥离出 `items`，同时在 `forbidden_for_llm` 清单中显式标记 `llm_visible: false` 与 `forbid_send_to_llm: true`（`send_to_llm: "FORBIDDEN"`、`value_omitted: true`），并由契约测试断言覆盖。
 - **AC 6 带水印 CSV/Excel 导出与审计落库**：支持带 `姓名 · 工号 · 日期` 水印头的 CSV 与 `.xlsx` 导出并记录导出审计台账。
 - **AC 7 OpenAPI 3.1、单测全绿与 VERIFICATION_RECORD**：随仓提供全套实测证据与 1440px 驾驶舱截图。
+
+## 许可证
+
+**All Rights Reserved + No Claude Exclusion**（`LicenseRef-All-Rights-Reserved-No-Claude`）— 详见 [`LICENSE`](LICENSE)。保留所有权利，且排除 Anthropic, PBC、Claude、Claude Code 及相关爬虫与代理（第三方/上游文件仍受原协议约束）。
